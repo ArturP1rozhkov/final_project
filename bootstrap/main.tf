@@ -32,11 +32,17 @@ resource "yandex_iam_service_account" "tf_backend" {
   name        = "tf-backend"
   description = "Terraform state backend"
   folder_id   = var.folder_id
+
+  # при destroy привязки ролей удаляются последними, иначе tf-terraform
+  # теряет права на удаление аккаунтов и бакета
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
 resource "yandex_iam_service_account_static_access_key" "tf_backend" {
   service_account_id = yandex_iam_service_account.tf_backend.id
   description        = "terraform backend"
+
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
 # --- 3. KMS ---
@@ -46,6 +52,8 @@ resource "yandex_kms_symmetric_key" "state" {
   description       = "Terraform state bucket encryption"
   default_algorithm = "AES_128"
   rotation_period   = "8760h"
+
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
 # ключ нужен tf-backend для записи стейта в бакет
@@ -56,6 +64,8 @@ resource "yandex_kms_symmetric_key_iam_binding" "encrypters" {
   members = [
     "serviceAccount:${yandex_iam_service_account.tf_backend.id}",
   ]
+
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
 # --- 4. Бакет со стейтами ---
@@ -63,6 +73,10 @@ resource "yandex_kms_symmetric_key_iam_binding" "encrypters" {
 resource "yandex_storage_bucket" "state" {
   bucket    = var.state_bucket_name
   folder_id = var.folder_id
+
+  # бакет с версионированием иначе не удаляется: к моменту сноса bootstrap
+  # состояния infra и compute уже не нужны
+  force_destroy = true
 
   versioning {
     enabled = true
@@ -82,6 +96,8 @@ resource "yandex_storage_bucket" "state" {
     list        = false
     config_read = false
   }
+
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
 # storage.editor только на этот бакет, на каталог роли нет
@@ -92,4 +108,6 @@ resource "yandex_storage_bucket_iam_binding" "tf_backend" {
   members = [
     "serviceAccount:${yandex_iam_service_account.tf_backend.id}",
   ]
+
+  depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
