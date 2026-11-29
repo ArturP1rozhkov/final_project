@@ -25,7 +25,7 @@ resource "yandex_compute_instance" "bastion" {
   network_interface {
     subnet_id          = data.terraform_remote_state.infra.outputs.subnet_ids["ru-central1-a"]
     nat                = true
-    nat_ip_address     = data.terraform_remote_state.infra.outputs.bastion_ip
+    nat_ip_address     = data.terraform_remote_state.infra.outputs.alb_ip
     security_group_ids = [data.terraform_remote_state.infra.outputs.bastion_sg_id]
   }
 

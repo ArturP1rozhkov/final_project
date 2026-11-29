@@ -1,11 +1,11 @@
 # compute/outputs.tf
 
 output "bastion_ip" {
-  value = data.terraform_remote_state.infra.outputs.bastion_ip
+  value = data.terraform_remote_state.infra.outputs.alb_ip
 }
 
 output "alb_ip" {
-  value = data.terraform_remote_state.infra.outputs.alb_ip
+  value = data.terraform_remote_state.infra.outputs.bastion_ip
 }
 
 output "alb_router_id" {
@@ -33,7 +33,7 @@ output "ssh_private_key_path" {
 
 output "ssh_config" {
   value = templatefile("${path.module}/ssh_config.tpl", {
-    bastion_ip           = data.terraform_remote_state.infra.outputs.bastion_ip
+    bastion_ip           = data.terraform_remote_state.infra.outputs.alb_ip
     ansible_user         = var.ansible_user
     ssh_private_key_path = var.ssh_private_key_path
   })

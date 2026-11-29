@@ -129,7 +129,7 @@ resource "yandex_alb_load_balancer" "this" {
 
       address {
         external_ipv4_address {
-          address = data.terraform_remote_state.infra.outputs.alb_ip
+          address = data.terraform_remote_state.infra.outputs.bastion_ip
         }
       }
     }
