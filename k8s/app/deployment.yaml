@@ -22,7 +22,7 @@ spec:
         - name: yc-registry
       containers:
         - name: app
-          image: cr.yandex/crpksv68ngnculdv3lle/final-project-app:latest
+          image: cr.yandex/crp26i4moi0bf5lak046/final-project-app:latest
           imagePullPolicy: Always
           ports:
             - name: http
