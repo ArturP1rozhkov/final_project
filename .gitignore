@@ -9,3 +9,6 @@ inventory.yml
 ssh_config
 authorized_key.json
 key.json
+
+# артефакты kubespray, включая admin.conf
+compute/ansible/artifacts/
