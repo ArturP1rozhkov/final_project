@@ -11,3 +11,6 @@ authorized_key.json
 key.json
 
 compute/ansible/artifacts/
+
+# бэкапы файлов отчёта и конфигов
+*.bak-*
