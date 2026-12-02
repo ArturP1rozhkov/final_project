@@ -1,5 +1,3 @@
-# bootstrap/outputs.tf
-
 output "bucket" {
   value = yandex_storage_bucket.state.bucket
 }

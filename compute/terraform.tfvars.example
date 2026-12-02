@@ -1,6 +1,5 @@
-# compute/terraform.tfvars.example
-
 # те же ключи, что в .backend.hcl: нужны, чтобы прочитать стейт infra
+
 state_access_key = "<access_key>"
 state_secret_key = "<secret_key>"
 

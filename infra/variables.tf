@@ -1,5 +1,3 @@
-# infra/variables.tf
-
 variable "cloud_id" {
   type        = string
   default     = "b1g3g3a6ro9rr9hd0mvm"

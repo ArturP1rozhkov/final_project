@@ -1,5 +1,3 @@
-# compute/providers.tf
-
 terraform {
   required_version = ">= 1.12.0"
 
@@ -10,7 +8,7 @@ terraform {
     }
   }
 
-  # параметры бэкенда передаются файлом: terraform init -backend-config=.backend.hcl
+  # параметры бэкенда передаются файлом terraform init -backend-config=.backend.hcl
   backend "s3" {}
 }
 

@@ -1,6 +1,4 @@
-# compute/alb.tf
-
-# --- 1. Целевая группа ---
+# 1. Целевая группа
 
 resource "yandex_alb_target_group" "nodes" {
   name = "final-project-nodes"
@@ -14,7 +12,7 @@ resource "yandex_alb_target_group" "nodes" {
   }
 }
 
-# --- 2. Бэкенды ---
+# 2. Бэкенды
 
 resource "yandex_alb_backend_group" "app" {
   name = "final-project-app"
@@ -60,7 +58,7 @@ resource "yandex_alb_backend_group" "grafana" {
   }
 }
 
-# --- 3. Маршрутизация ---
+# 3. Маршрутизация
 
 resource "yandex_alb_http_router" "this" {
   name = "final-project-router"
@@ -104,7 +102,7 @@ resource "yandex_alb_virtual_host" "this" {
   }
 }
 
-# --- 4. Балансировщик ---
+# 4. Балансировщик
 
 resource "yandex_alb_load_balancer" "this" {
   name               = "final-project-alb"

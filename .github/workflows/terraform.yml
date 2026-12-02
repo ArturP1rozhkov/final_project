@@ -1,5 +1,3 @@
-# .github/workflows/terraform.yml
-
 name: terraform
 
 # включается после контрольной раскатки, чтобы пуш не менял живой стенд

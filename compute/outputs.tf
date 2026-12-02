@@ -1,5 +1,3 @@
-# compute/outputs.tf
-
 output "bastion_ip" {
   value = data.terraform_remote_state.infra.outputs.alb_ip
 }

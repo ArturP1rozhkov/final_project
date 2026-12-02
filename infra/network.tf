@@ -1,12 +1,11 @@
-# infra/network.tf
 # проверка Проверка plan в PR
-# --- 1. Сеть ---
+# 1. Сеть
 
 resource "yandex_vpc_network" "this" {
   name = var.network_name
 }
 
-# --- 2. NAT-шлюз ---
+# 2. NAT-шлюз
 
 # через него приватные ВМ выходят в интернет за пакетами и образами
 resource "yandex_vpc_gateway" "nat" {
@@ -25,9 +24,9 @@ resource "yandex_vpc_route_table" "private" {
   }
 }
 
-# --- 3. Подсети ---
+# 3. Подсети
 
-# по одной в каждой зоне, все приватные: маршрут по умолчанию идёт в NAT-шлюз
+# по одной в каждой зоне, все приватные. маршрут по умолчанию идёт в NAT-шлюз
 resource "yandex_vpc_subnet" "this" {
   for_each = var.subnets
 

@@ -1,7 +1,4 @@
-# infra/addresses.tf
-
-# резервные адреса точек входа: живут дольше вычислительных ресурсов,
-# поэтому лежат в infra, а не в compute
+# адреса точек входа: живут дольше вычислительных ресурсов, поэтому лежат в infra, а не в compute
 
 resource "yandex_vpc_address" "bastion" {
   name = "final-project-bastion"

@@ -1,6 +1,4 @@
-# infra/registry.tf
-
-# --- 1. Container Registry ---
+# 1. Container Registry
 
 resource "yandex_container_registry" "this" {
   name      = var.registry_name

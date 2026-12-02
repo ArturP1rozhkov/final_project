@@ -1,6 +1,4 @@
-# bootstrap/main.tf
-
-# --- 1. Роли tf-terraform ---
+# 1. Роли tf-terraform
 
 # сам аккаунт создан вручную (см. README), здесь только привязки
 # первые три нужны самому bootstrap: ими он создаёт аккаунты, бакет и ключ KMS
@@ -26,7 +24,7 @@ resource "yandex_resourcemanager_folder_iam_member" "tf_terraform" {
   member    = "serviceAccount:${var.tf_sa_id}"
 }
 
-# --- 2. Сервисный аккаунт для S3-бэкенда ---
+# 2. Сервисный аккаунт для S3-бэкенда
 
 resource "yandex_iam_service_account" "tf_backend" {
   name        = "tf-backend"
@@ -45,7 +43,7 @@ resource "yandex_iam_service_account_static_access_key" "tf_backend" {
   depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
-# --- 3. KMS ---
+# 3. KMS
 
 resource "yandex_kms_symmetric_key" "state" {
   name              = var.kms_key_name
@@ -68,7 +66,7 @@ resource "yandex_kms_symmetric_key_iam_binding" "encrypters" {
   depends_on = [yandex_resourcemanager_folder_iam_member.tf_terraform]
 }
 
-# --- 4. Бакет со стейтами ---
+# 4. Бакет со стейтами
 
 resource "yandex_storage_bucket" "state" {
   bucket    = var.state_bucket_name

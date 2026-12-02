@@ -1,7 +1,4 @@
-# bootstrap/terraform.tfvars.example
-
-# значения по умолчанию уже заданы в variables.tf,
-# файл нужен только чтобы переопределить их под другой каталог
+# значения по умолчанию уже заданы в variables.tf, файл чтобы переопределить их под другой каталог
 
 cloud_id          = "b1g3g3a6ro9rr9hd0mvm"
 folder_id         = "b1grsjmidldjs2rmkgd0"

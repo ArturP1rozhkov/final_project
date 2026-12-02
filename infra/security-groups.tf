@@ -1,6 +1,4 @@
-# infra/security-groups.tf
-
-# --- 1. Группы безопасности ---
+# 1. Группы безопасности
 
 resource "yandex_vpc_security_group" "bastion" {
   name        = "bastion"
@@ -20,7 +18,7 @@ resource "yandex_vpc_security_group" "alb" {
   network_id  = yandex_vpc_network.this.id
 }
 
-# --- 2. Правила бастиона ---
+# 2. Правила бастиона
 
 resource "yandex_vpc_security_group_rule" "bastion_ssh" {
   security_group_binding = yandex_vpc_security_group.bastion.id
@@ -39,7 +37,7 @@ resource "yandex_vpc_security_group_rule" "bastion_egress" {
   v4_cidr_blocks         = ["0.0.0.0/0"]
 }
 
-# --- 3. Правила кластера ---
+# 3. Правила кластера
 
 # ssh только с бастиона
 resource "yandex_vpc_security_group_rule" "k8s_ssh" {
@@ -107,7 +105,7 @@ resource "yandex_vpc_security_group_rule" "k8s_egress" {
   v4_cidr_blocks         = ["0.0.0.0/0"]
 }
 
-# --- 4. Правила балансировщика ---
+# 4. Правила балансировщика
 
 resource "yandex_vpc_security_group_rule" "alb_ingress" {
   security_group_binding = yandex_vpc_security_group.alb.id

@@ -1,5 +1,3 @@
-# infra/outputs.tf
-
 output "network_id" {
   value = yandex_vpc_network.this.id
 }

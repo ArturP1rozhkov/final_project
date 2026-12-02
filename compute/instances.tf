@@ -1,6 +1,4 @@
-# compute/instances.tf
-
-# --- 1. Бастион ---
+# 1. Бастион
 
 resource "yandex_compute_instance" "bastion" {
   name        = var.bastion_name
@@ -42,7 +40,7 @@ resource "yandex_compute_instance" "bastion" {
   allow_stopping_for_update = true
 }
 
-# --- 2. Мастер ---
+# 2. Мастер
 
 resource "yandex_compute_instance" "master" {
   name        = "final-project-master"
@@ -82,7 +80,7 @@ resource "yandex_compute_instance" "master" {
   allow_stopping_for_update = true
 }
 
-# --- 3. Ноды ---
+# 3. Ноды
 
 resource "yandex_compute_instance" "node" {
   for_each = toset(["ru-central1-d", "ru-central1-e"])
